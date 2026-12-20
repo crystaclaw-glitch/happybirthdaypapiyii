@@ -1,5 +1,5 @@
-// ✏️ Ganti nama panggilannya di sini
-const NAME = "Solasta";
+// ✏️ Ganti panggilannya di sini
+const NAME = "Papi";
 const $=s=>document.querySelector(s), S=[...document.querySelectorAll('.slide')];
 $('#nm').textContent=NAME; let c=0;
 // dots
@@ -51,7 +51,7 @@ go(0);
 
 // ===== extra interactions =====
 const stage=$('#stage'),vib=n=>navigator.vibrate&&navigator.vibrate(n),rnd=a=>a[Math.random()*a.length|0];
-const CMP=['cutie alert 🚨','pretty pretty 🌸','my favorite person','I see you ♡','proud of you!','you matter','that smile tho 😭','stay soft 🍓','my whole heart','certified cutie 🎀'];
+const CMP=['papi terbaik 🏆','my favorite person','ecaa sayang papi ♡','I see you ♡','proud of you!','you matter','that smile tho 😭','stay strong, papi 💪','my whole heart','papi keren 😎'];
 function at(cls,t,x,y,ms=1400){const r=stage.getBoundingClientRect(),e=document.createElement('span');e.className=cls;e.textContent=t;e.style.left=x-r.left+'px';e.style.top=y-r.top+'px';stage.appendChild(e);setTimeout(()=>e.remove(),ms)}
 function note(t,x,y){at('wn',t,x,y,6000)}
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('#ui,#mus,input,.dg'))return;
@@ -66,21 +66,22 @@ const h1=$('h1');h1.innerHTML=h1.innerHTML.split('<br>').map(w=>[...w].map(l=>`<
 h1.onclick=e=>{const s=e.target;if(s.tagName=='SPAN'){s.classList.remove('bn');void s.offsetWidth;s.classList.add('bn');vib(10)}};
 // love meter
 let lv=0;$('#lv').onclick=e=>{lv=Math.min(100,lv+5);$('#lf').style.width=lv+'%';$('#lt').textContent='love meter '+lv+'%';burst(e.clientX,e.clientY,10);vib(15);
- if(lv==100&&!$('#lv').dataset.d){$('#lv').dataset.d=1;burst(innerWidth/2,innerHeight/2,140);toast('100%! (for you it never ends ♾️)')}};
+ if(lv==100&&!$('#lv').dataset.d){$('#lv').dataset.d=1;burst(innerWidth/2,innerHeight/2,140);toast('100%! (for papi it never ends ♾️)')}};
 // cards
 let oc=0;document.querySelectorAll('.fc').forEach(f=>f.onclick=e=>{if(f.classList.contains('on'))return;f.classList.add('on');oc++;$('#cc').textContent=oc+' / 4 opened';burst(e.clientX,e.clientY,40);vib(20);
- if(oc==4)setTimeout(()=>{burst(innerWidth/2,innerHeight/2,150);toast("all collected!! you're stuck with me now 🥰")},600)});
+ if(oc==4)setTimeout(()=>{burst(innerWidth/2,innerHeight/2,150);toast("all collected!! papi's stuck with ecaa now 🥰")},600)});
 // catch the hearts
 let ct=0;fx.addEventListener('pointerdown',e=>{const h=e.target.closest('.hrt');if(!h)return;e.stopPropagation();h.remove();ct++;burst(e.clientX,e.clientY,14);vib(10);if([5,15,30,50].includes(ct))toast(ct+' hearts caught 💕')});
 // finale heart
-const LV=['I love you ♡','aku sayang kamu','saranghae 💕','te quiero 🌹','ti amo ✨','wo ai ni 🧧',"je t'aime 🥐"];let li=0;
+const LV=['love you, papii ♡','ecaa sayang papi','papi terbaik 💕','thank you, papi 🌹','you are loved ✨','always proud of you 🧧','happy birthday 🥐'];let li=0;
 $('.heart').onclick=e=>{toast(LV[li++%LV.length]);burst(e.clientX,e.clientY,45);vib([20,30,20])};
 
-// ===== love letter (slide 2) =====
-const PG=["*Terima kasih sudah memilih untuk hadir di dunia ini. Karna, dunia punya satu alasan lagi untuk terasa lebih hidup. Dan di antara begitu banyak kemungkinan yang ditawarkan kehidupan, aku bersyukur semesta mempertemukan jalanku denganmu.",
-"Terima kasih sudah tetap bertahan, bahkan ketika hidup tidak selalu memberimu alasan untuk merasa baik-baik saja, Tapi lihatlah, kamu berhasil sampai sejauh ini, dan itu bukan sesuatu yang sederhana.",
-"Selama 23 tahun ini, kamu sudah melewati begitu banyak hal, tumbuh melalui berbagai keadaan, Bahkan pada saat dunia tidak memberikan tepuk tangan, bahkan ketika usahamu luput dari perhatian. *Aku_melihat_semuanya,* dan aku bangga padamu.",
-"Terima kasih sudah jadi *orang_yang_hebat.* Semoga *kemenangan* selalu setia menemani langkahmu. Di usia yang baru ini, semoga semesta lebih sering berpihak kepadamu dan hidup memberimu banyak alasan untuk bahagia. ♡"],EM=['🥺','🫶','🥹','🌷'];let pg=0;
+// ===== surat (slide 2) =====
+// Tanda *kata* = di-highlight; pakai _ untuk spasi di dalam highlight
+const PG=["Terima kasih sudah memilih untuk hadir di dunia ini, papii. Karna dari sekian banyak hal baik yang ada di dunia, *kehadiran_papi* jadi salah satu hal yang paling ecaa syukuri. Mungkin dunia punya banyak sekali alasan untuk terasa lebih indah, dan salah satunya adalah karena ada papi di dalamnya. Di antara begitu banyak kemungkinan yang ditawarkan kehidupan, ecaa bersyukur semesta mempertemukan jalan ecaa dengan papi. Semoga dunia selalu punya banyak hal baik untuk diberikan ke papi, semoga langkah papi selalu dipermudah, dan semoga papi ga pernah kehabisan alasan untuk bahagia. *Love_you,_papii!* 🤍",
+"Terima kasih sudah sejauh ini, papii. Untuk segala hal yang sudah papi lewati, untuk setiap usaha yang mungkin ga semua orang tahu, ecaa harap papi selalu ingat kalau *papi_sudah_melakukan_yang_terbaik.* Semoga setelah ini lebih banyak hari baik yang datang, lebih banyak senyum daripada sedih, dan lebih banyak alasan untuk merasa dicintai. Please be kind to yourself, papi. *You_deserve_all_the_good_things* this world has to offer. ♡",
+"Selama ini, papi sudah melewati begitu banyak cerita yang mungkin ga selalu mudah. Ada banyak hal yang mungkin cuma papi sendiri yang tahu, tapi ecaa harap papi selalu bangga sama diri papi sendiri. Ga semua perjuangan harus dilihat orang lain untuk bisa berarti. Ecaa mungkin ga tahu semuanya, tapi ecaa selalu berharap yang terbaik untuk papi. *I'm_always_proud_of_you,_papii.* ♡",
+"Terima kasih sudah menjadi papi yang begitu berarti. Semoga di usia baru ini, banyak hal baik datang menghampiri papi. Semoga setiap langkahnya dipenuhi kemudahan, dan semoga papi selalu punya banyak alasan untuk tersenyum. *You_deserve_all_the_happiness,_papii.* ♡"],EM=['🥺','🫶','🥹','🌷'];let pg=0;
 function startLetter(){pg=0;showPg()}
 function showPg(){$('#tw').innerHTML=PG[pg].split(' ').map((w,i)=>`<span style="animation-delay:${i*.07+.3}s">${w.startsWith('*')?'<mark>'+w.replace(/\*/g,'').replace(/_/g,' ')+'</mark>':w}</span> `).join('');
  $('#tn').textContent=pg<PG.length-1?'ketuk untuk lanjut ›':'hadiah berikutnya ♡'}
@@ -92,11 +93,11 @@ $('.paper').onclick=e=>{if(e.target.id!='tn')$('#tn').click()};
 const WD=[['🌷','softness','You deserve softness: in your days, and in how you talk to yourself.'],['☁️','peace','You deserve peace. Quiet, uncomplicated, all yours.'],['🍓','good things','You deserve good things that stay.'],['🛌','rest','You deserve rest, with zero guilt.'],['🫶','all the love','You deserve a love that never makes you feel alone.'],['🌙','calm nights','You deserve calm nights, and mornings you are not afraid of.']];
 let pp=0;WD.forEach((w,i)=>{const b=document.createElement('div');b.className='b';b.style.setProperty('--a',i*60+'deg');b.innerHTML=`<button>${w[0]}<small>${w[1]}</small></button>`;
  b.firstChild.onclick=e=>{if(b.classList.contains('gone'))return;b.classList.add('gone');pp++;$('#rc').textContent=w[2];$('#rn').textContent=pp+' / 6 popped';burst(e.clientX,e.clientY,25);vib(15);
-  if(pp==6)setTimeout(()=>{burst(innerWidth/2,innerHeight/2,150);$('.circ').classList.add('done');$('#rc').textContent='Not someday. Right now. ♡';toast('you deserve all of it')},500)};
+  if(pp==6)setTimeout(()=>{burst(innerWidth/2,innerHeight/2,150);$('.circ').classList.add('done');$('#rc').textContent='Not someday. Right now. ♡';toast('papi deserves all of it')},500)};
  $('.spin').appendChild(b)});
 
 // ===== gift finale (slide 6) =====
-const FT="Tetaplah tumbuh. Tetaplah tersenyum. Dan tolong, jangan pernah percaya, bahkan sedetik pun, bahwa kehadiranmu di dunia ini tidak berarti. Kamu berarti, lebih dari yang bisa kuucapkan.";
+const FT="Tetaplah tumbuh, tetaplah tersenyum, dan jangan pernah lupa kalau kehadiran papi begitu berarti. Dunia jadi sedikit lebih indah karena ada papi di dalamnya, dan ecaa selalu bersyukur bisa mengenal papi.";
 let gt=0;const G=$('#gift'),HT=['ketuk 3x untuk membuka','sekali lagi... 👀','lagii lagi!'];
 function resetGift(){gt=0;G.className='gift';G.style.display='';G.style.setProperty('--s',1);$('#gift small').textContent=HT[0];$('#fin').classList.remove('show');$('.final').classList.remove('in');$('#ft').innerHTML=''}
 G.onclick=e=>{if(gt>=3)return;gt++;vib(30);G.classList.remove('shk');void G.offsetWidth;G.classList.add('shk');G.style.setProperty('--s',1+gt*.12);burst(e.clientX,e.clientY,15);
